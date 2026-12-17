@@ -1,0 +1,69 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Twin Postcards — Spot the Difference</title>
+<link rel="stylesheet" href="style.css">
+</head>
+<body>
+<main id="stage">
+  <header id="masthead">
+    <div class="brand">
+      <div class="stamp" aria-hidden="true">✦</div>
+      <div>
+        <h1>Twin Postcards</h1>
+        <p id="subtitle">Two postcards arrived from the same morning — and eight details disagree.</p>
+      </div>
+    </div>
+    <div id="hud" role="status" aria-live="polite">
+      <div class="hud-card remain"><span class="hud-label">Still hiding</span><strong id="remaining">8</strong><span class="hud-sub">differences</span></div>
+      <div class="hud-card"><span class="hud-label">Found</span><strong id="foundCount">0 / 8</strong><span class="hud-sub" id="pips">○ ○ ○ ○ ○ ○ ○ ○</span></div>
+      <div class="hud-card"><span class="hud-label">Time</span><strong id="clock">0:00</strong><span class="hud-sub" id="mistakes">0 wrong taps</span></div>
+      <div class="hud-card"><span class="hud-label">Score</span><strong id="score">0</strong><span class="hud-sub" id="streak">streak ×1</span></div>
+    </div>
+  </header>
+
+  <nav id="levels" aria-label="Choose a postcard pair">
+    <button class="level-btn is-active" data-level="0"><span>01</span>Dawn Floating Market</button>
+    <button class="level-btn" data-level="1"><span>02</span>Rain over the Temple Garden</button>
+    <button class="level-btn" data-level="2"><span>03</span>Night at the Hill Observatory</button>
+    <div class="nav-spacer"></div>
+    <button id="hintBtn" class="tool-btn" title="Hint (H)">◐ Hint <b id="hintsLeft">3</b></button>
+    <button id="soundBtn" class="tool-btn" title="Sound (M)">♪ Sound</button>
+    <button id="restartBtn" class="tool-btn" title="Restart (R)">↻ Restart</button>
+  </nav>
+
+  <section id="boards">
+    <figure class="postcard">
+      <figcaption><span class="tag tag-a">Postcard A</span><span class="caption" id="captionA">the market wakes</span></figcaption>
+      <div class="canvas-wrap"><canvas id="boardA" width="1120" height="920"></canvas></div>
+    </figure>
+    <div id="divider" aria-hidden="true"><span>vs</span></div>
+    <figure class="postcard">
+      <figcaption><span class="tag tag-b">Postcard B</span><span class="caption" id="captionB">…almost the same</span></figcaption>
+      <div class="canvas-wrap"><canvas id="boardB" width="1120" height="920"></canvas></div>
+    </figure>
+  </section>
+
+  <footer id="footer">
+    <p id="message">Click either postcard where they disagree. Found differences get a gold ring on both.</p>
+    <p class="keys"><kbd>←↑↓→</kbd> move lens · <kbd>Enter</kbd> mark · <kbd>Tab</kbd> switch postcard · <kbd>H</kbd> hint · <kbd>1–3</kbd> postcards · <kbd>R</kbd> restart · <kbd>M</kbd> sound</p>
+  </footer>
+
+  <div id="winCard" hidden>
+    <div class="win-inner">
+      <div class="win-seal">✦</div>
+      <h2 id="winTitle">Every detail accounted for</h2>
+      <p id="winText"></p>
+      <div class="win-actions">
+        <button id="nextBtn">Next postcard pair →</button>
+        <button id="againBtn">Play this pair again</button>
+      </div>
+    </div>
+  </div>
+</main>
+<script src="scene.js"></script>
+<script src="game.js"></script>
+</body>
+</html>
